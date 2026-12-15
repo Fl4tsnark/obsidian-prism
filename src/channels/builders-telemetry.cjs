@@ -50,6 +50,7 @@ const TELEMETRY_CFG_KEYS = Object.freeze([
   'telemetryMetrics',
   'telemetrySpeedCard',
   'telemetryCardOrder',
+  'telemetryVialMode',
   'language',
   'lang',
 ]);
@@ -400,6 +401,7 @@ function createTelemetryChannelBuilders({ rootDir, readConfig, bundleCache }) {
       ...(typeof cfg.telemetryMetrics === 'string' && cfg.telemetryMetrics ? { telemetryMetrics: cfg.telemetryMetrics } : {}),
       ...(cfg.telemetrySpeedCard === true ? { telemetrySpeedCard: true } : {}),
       ...(cfg.telemetryCardOrder !== undefined ? { telemetryCardOrder: cfg.telemetryCardOrder } : {}),
+      ...(cfg.telemetryVialMode !== undefined ? { telemetryVialMode: cfg.telemetryVialMode } : {}),
       language: cfg.language,
       ...(cfg.__fallbackDelayMs !== undefined ? { __fallbackDelayMs: cfg.__fallbackDelayMs } : {}),
     });

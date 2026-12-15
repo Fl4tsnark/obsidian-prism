@@ -972,7 +972,7 @@ test('7. Track B runtime alignment: store/schema 13-key parity and positional op
   for (const k of [
     'sidePanelVerticalTabs', 'customCss', 'uiFont', 'uiFontCustom', 'terminalFont', 'terminalFontCustom',
     'promptEnhancer', 'contextGuard', 'compactThreshold', 'telemetryMetrics', 'telemetrySpeedCard',
-    'telemetryCardOrder', 'storageGuard', 'hostPerf', 'composerDrafts', 'inlineDiff', 'strictInputFocus', 'batterySaver',
+    'telemetryCardOrder', 'telemetryVialMode', 'storageGuard', 'hostPerf', 'composerDrafts', 'inlineDiff', 'strictInputFocus', 'batterySaver',
   ]) {
     assert.equal(storeDef[k], schema.DEFAULT_CONFIG[k], `store.DEFAULT_CONFIG.${k} must match schema.cjs`);
   }

@@ -265,7 +265,7 @@ test('4. dock-ui-kit.js zero innerHTML, no .dot-core, resetButton visibility, an
   assert.equal(seg.classList.contains('is-stacked'), true, 'segmentRow must apply .is-stacked by default');
 });
 
-test('5. All 16 segmented rows across workspace(7), wallpaper-optics(3), ai(4), system(2) render with .is-stacked & appearance themeMode syncs', () => {
+test('5. All 17 segmented rows across workspace(8), wallpaper-optics(3), ai(4), system(2) render with .is-stacked & appearance themeMode syncs', () => {
   const toggleCalls = [];
   const { doc, sandbox } = loadDockScripts([
     'dock-i18n-cjk.js',
@@ -326,11 +326,11 @@ test('5. All 16 segmented rows across workspace(7), wallpaper-optics(3), ai(4), 
     };
   };
 
-  // 1) Workspace: 7 segmented rows
+  // 1) Workspace: 8 segmented rows
   const wsHost = doc.createElement('div');
   sandbox.__agPrismDockModules.workspace.render(wsHost, makeCtx());
   const wsSegs = wsHost.querySelectorAll('.prism-seg');
-  assert.equal(wsSegs.length, 7, 'workspace tab must render 7 segmented controls');
+  assert.equal(wsSegs.length, 8, 'workspace tab must render 8 segmented controls');
   for (const seg of wsSegs) {
     const row = seg.closest('.prism-row');
     assert.ok(row && row.classList.contains('is-stacked'), 'every workspace segmented row must carry .is-stacked');
@@ -373,7 +373,7 @@ test('5. All 16 segmented rows across workspace(7), wallpaper-optics(3), ai(4), 
     assert.ok(row && row.classList.contains('is-stacked'), 'every system segmented row must carry .is-stacked');
   }
 
-  assert.equal(wsSegs.length + wpSegs.length + aiSegs.length + sysSegs.length, 16, 'total stacked segmented rows must equal 16');
+  assert.equal(wsSegs.length + wpSegs.length + aiSegs.length + sysSegs.length, 17, 'total stacked segmented rows must equal 17');
 
   // 5) Appearance: themeOverride clicks & reset prefer __agPrismToggleTheme and preserve 'auto'
   const appHost = doc.createElement('div');
